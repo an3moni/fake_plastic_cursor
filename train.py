@@ -1,6 +1,7 @@
 from pathlib import Path
 import json
 import warnings
+import sys
 
 import joblib
 import numpy as np
@@ -12,8 +13,8 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 
-DATASET_DIR = Path("dataset")
-MODEL_PATH = Path("mouse_classifier.joblib")
+DATASET_DIR = Path(sys.argv[1] if len(sys.argv)>1 else "dataset")
+MODEL_PATH = Path(sys.argv[2] if len(sys.argv)>2 else "mouse_classifier.joblib")
 RANDOM_STATE = 42
 
 
