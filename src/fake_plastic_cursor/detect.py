@@ -6,7 +6,7 @@ import joblib
 import numpy as np
 
 # Reuse the exact feature extraction function used during training.
-from move_like_ai.train import session_features
+from fake_plastic_cursor.train import session_features
 
 def main():
     movement = json.loads(Path(sys.argv[1] if len(sys.argv)>1 else "movement.json").read_text(encoding="utf-8"))

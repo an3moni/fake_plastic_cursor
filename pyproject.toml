@@ -1,5 +1,5 @@
 [project]
-name = "move-like-ai"
+name = "fake-plastic-cursor"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -11,10 +11,10 @@ dependencies = [
 ]
 
 [project.scripts]
-train = "move_like_ai.train:main"
-detect = "move_like_ai.detect:main"
-export-model = "move_like_ai.export_model:main"
-serve-dev = "move_like_ai.serve_dev:main"
+train = "fake_plastic_cursor.train:main"
+detect = "fake_plastic_cursor.detect:main"
+export-model = "fake_plastic_cursor.export_model:main"
+serve-dev = "fake_plastic_cursor.serve_dev:main"
 
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]

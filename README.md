@@ -1,3 +1,13 @@
-I have a dataset to train a small neural network in python to differentiate the mouse movements of humans to those of computers or AIs. My dataset is comprised of _session_ files, where a human or a computer (defined by the file prefix h* or c*) moves the button to click on a button that moves on click. A file (a session) is an array of times the button has moved, so if the button has been clicked 3 times, there will be 3 elements in the top-level array. These elements are just an array of movements in these format (JS): `[Date.now(), MouseEvent.movementX, MouseEvent.movementY]`.
+# Fake plastic cursor
 
-Can you create a python script to train this neural network? All the files/sessions are in a folder called "dataset" in the root of the project.
+## FAQ
+
+### What can I do with this?
+
+This project is LICENSED under the [MIT](https://opensource.org/license/MIT) open source license (as seen in [LICENSE](LICENSE)), which means (simplified, please read the license if necessary):
+
+- You can do almost anything with the code
+- You do not need to contribute changes you do to the codebase (not copyleft)
+- No patent protection (please dont sue us)
+- Attribution is required (the copyright notice must to be included with the Software)
+- You can even train an AI/neural network to not be detected by this system (please dont)
