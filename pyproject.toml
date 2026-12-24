@@ -9,3 +9,13 @@ dependencies = [
     "numpy>=2.4.6",
     "scikit-learn>=1.9.1",
 ]
+
+[project.scripts]
+train = "move_like_ai.train:main"
+detect = "move_like_ai.detect:main"
+export-model = "move_like_ai.export_model:main"
+serve-dev = "move_like_ai.serve_dev:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
