@@ -11,15 +11,15 @@ let min_button_distance = 100;
 function spawnButton() {
   oldy = parseInt(target.style.top);
   oldx = parseInt(target.style.left);
-  y = Math.floor(Math.random() * (document.body.clientHeight - 20)) + 10;
-  x = Math.floor(Math.random() * (document.body.clientWidth - 20)) + 10;
+  y = Math.floor(Math.random() * (document.body.offsetHeight - 20)) + 10;
+  x = Math.floor(Math.random() * (document.body.offsetWidth - 20)) + 10;
 
   while (
     Math.sqrt((oldx - x) * (oldx - x) + (oldy - y) * (oldy - y)) <
     min_button_distance
   ) {
-    y = Math.floor(Math.random() * (document.body.clientHeight - 20)) + 10;
-    x = Math.floor(Math.random() * (document.body.clientWidth - 20)) + 10;
+    y = Math.floor(Math.random() * (document.body.offsetHeight - 20)) + 10;
+    x = Math.floor(Math.random() * (document.body.offsetWidth - 20)) + 10;
   }
   target.style.left = x + "px";
   target.style.top = y + "px";

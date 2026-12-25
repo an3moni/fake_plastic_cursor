@@ -1,7 +1,7 @@
 <html
   style="height: 100%; width: 100%; padding: 0px; margin: 0px; overflow: hidden"
 >
-  <body style="all: inherit">
+  <body style="border: solid 3px;height: 300px;width: 300px;">
     <p id="detection">Click the button to detect...</p>
     <div
       id="bot"
@@ -21,6 +21,7 @@
   <script src="detect.js"></script>
   <script src="sample.js"></script>
   <script>
+    total_predictions = 0
     load_model("model.json");
     target.addEventListener("click", function () {
       last_move = result[result.length - 1];
@@ -28,11 +29,8 @@
         last_move = result[result.length - 2];
       }
       output_prediction = predictMovement(last_move, model);
-      detection.innerHTML =
-        output_prediction.label +
-        " (" +
-        Math.round(output_prediction.probability * 100) / 100 +
-        ")";
+      total_predictions += output_prediction[0] - output_prediction[1]
+      detection.innerHTML = total_predictions + " (" + (total_predictions > 0 ? "human" : "ai") + ")";
     });
   </script>
 </html>

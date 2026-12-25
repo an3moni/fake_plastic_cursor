@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+    <body>
+        <canvas id="widgetbox" style="border: solid 3px"></canvas>
+        <a href="/only-humans">This link only works for humans :)</a>
+    </body>
+    <script>
+        positions = {{ positions }}
+        bs = 20
+        widgetSize = 300
+
+        widgetbox.width = widgetSize
+        widgetbox.height = widgetSize
+        widgetbox.style.height = widgetSize + "px"
+        widgetbox.style.width = widgetSize + "px"
+
+        function rand_betw(a, b) {
+          return a + Math.random() * (b - a);
+        }
+        ctx = widgetbox.getContext("2d")
+        movements = [[]]
+        bx = positions[0][0]*((widgetSize-bs)/100)
+        by = positions[0][1]*((widgetSize-bs)/100)
+        ctx.clearRect(0,0,widgetSize,widgetSize)
+        ctx.fillRect(bx,by,bs,bs)
+        widgetbox.onmousemove = function(e){
+          cx = e.offsetX;
+          cy = e.offsetY;
+          movements[movements.length - 1].push([Date.now(), e.movementX, e.movementY])
+          if(cx>bx && cx<bx+bs && cy>by && cy<by+bs){
+            widgetbox.style.cursor = "pointer"
+          }
+          else{
+            widgetbox.style.cursor = "default"
+          }
+        }
+        widgetbox.onclick = function(e){
+            cx = e.offsetX;
+            cy = e.offsetY;
+            if(cx>bx && cx<bx+bs && cy>by && cy<by+bs){
+              if(movements.length < positions.length){
+                movements.push([])
+
+                bx = positions[movements.length-1][0]*((widgetSize-bs)/100)
+                by = positions[movements.length-1][1]*((widgetSize-bs)/100)
+                ctx.clearRect(0,0,widgetSize,widgetSize)
+                ctx.fillRect(bx,by,bs,bs)
+              }
+              else{
+                verify()
+              }
+            }
+        }
+        async function verify(){
+            resp = (
+              await (await fetch("/widget-verify", {
+                method: "POST",
+                body: JSON.stringify({movements: movements}),
+                headers: {
+                  "Content-Type": "application/json",
+                }
+              }
+            )).text())
+            if(parseFloat(resp) > 0){
+              alert("Verification successful, you can now access the human-only pages")
+            }
+            else{
+              alert("Bip-bop, you look like a robot")
+            }
+        }
+    </script>
+</html>

@@ -126,12 +126,8 @@ function predictMovement(events, model) {
   const probabilityOfClass1 = sigmoid(activations[0]);
   const probabilities = [1 - probabilityOfClass1, probabilityOfClass1];
   const index = probabilities[1] > probabilities[0] ? 1 : 0;
-  const classValue = model.classes[index];
 
-  return {
-    label: classValue === 0 ? "human" : "computer/AI",
-    probability: probabilities[index],
-  };
+  return probabilities
 }
 
 async function load_model(model_path = "model.json") {

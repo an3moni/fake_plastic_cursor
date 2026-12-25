@@ -1,7 +1,7 @@
-from pathlib import Path
 import json
-import warnings
 import sys
+import warnings
+from pathlib import Path
 
 import joblib
 import numpy as np
@@ -12,9 +12,8 @@ from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-
-DATASET_DIR = Path(sys.argv[1] if len(sys.argv)>1 else "dataset")
-MODEL_PATH = Path(sys.argv[2] if len(sys.argv)>2 else "mouse_classifier.joblib")
+DATASET_DIR = Path(sys.argv[1] if len(sys.argv) > 1 else "dataset")
+MODEL_PATH = Path(sys.argv[2] if len(sys.argv) > 2 else "mouse_classifier.joblib")
 RANDOM_STATE = 42
 
 
@@ -65,19 +64,22 @@ def trajectory_features(events):
 
     median_gap = float(np.median(dt[dt >= 0])) if np.any(dt >= 0) else 0.0
 
-    return np.array([
-        np.log1p(len(rows)),
-        elapsed,
-        path_length,
-        net_distance,
-        straightness,
-        float(np.mean(speeds)) if len(speeds) else 0.0,
-        float(np.percentile(speeds, 90)) if len(speeds) else 0.0,
-        float(np.std(speeds)) if len(speeds) else 0.0,
-        pause_fraction,
-        turn_mean,
-        median_gap,
-    ], dtype=float)
+    return np.array(
+        [
+            np.log1p(len(rows)),
+            elapsed,
+            path_length,
+            net_distance,
+            straightness,
+            float(np.mean(speeds)) if len(speeds) else 0.0,
+            float(np.percentile(speeds, 90)) if len(speeds) else 0.0,
+            float(np.std(speeds)) if len(speeds) else 0.0,
+            pause_fraction,
+            turn_mean,
+            median_gap,
+        ],
+        dtype=float,
+    )
 
 
 def session_features(session):
@@ -98,13 +100,15 @@ def session_features(session):
     values = np.vstack(click_features)
 
     # Fixed-length summary, regardless of the number of clicks.
-    return np.concatenate([
-        np.array([len(click_features)], dtype=float),
-        values.mean(axis=0),
-        values.std(axis=0),
-        np.median(values, axis=0),
-        values.max(axis=0),
-    ])
+    return np.concatenate(
+        [
+            np.array([len(click_features)], dtype=float),
+            values.mean(axis=0),
+            values.std(axis=0),
+            np.median(values, axis=0),
+            values.max(axis=0),
+        ]
+    )
 
 
 def load_dataset():
@@ -182,13 +186,15 @@ def main():
     print("\nConfusion matrix (rows=true, columns=predicted; 0=human, 1=computer/AI):")
     print(confusion_matrix(y[test_idx], predictions, labels=[0, 1]))
     print("\nTest-set report:")
-    print(classification_report(
-        y[test_idx],
-        predictions,
-        labels=[0, 1],
-        target_names=["human", "computer/AI"],
-        zero_division=0,
-    ))
+    print(
+        classification_report(
+            y[test_idx],
+            predictions,
+            labels=[0, 1],
+            target_names=["human", "computer/AI"],
+            zero_division=0,
+        )
+    )
 
     joblib.dump(model, MODEL_PATH)
     print(f"Saved model to {MODEL_PATH}")
