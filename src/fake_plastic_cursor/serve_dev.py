@@ -2,7 +2,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 def main():
-    handler = partial(SimpleHTTPRequestHandler, directory="./web")
+    handler = partial(SimpleHTTPRequestHandler, directory="./web_dev")
     server = ThreadingHTTPServer(("127.0.0.1", 8000), handler)
     server.serve_forever()
 
