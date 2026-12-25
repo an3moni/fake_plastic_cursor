@@ -7,7 +7,7 @@ import joblib
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from flask import Flask, make_response, redirect, render_template, request, url_for
 
-from fake_plastic_cursor.detect import detect
+from fake_plastic_cursor.train import session_features
 
 app = Flask(__name__)
 
@@ -17,6 +17,14 @@ EXPIRATION_TIME_MIN = 1
 private_key = Ed25519PrivateKey.generate()
 public_key = private_key.public_key()
 model = joblib.load("../mouse_classifier.joblib")
+
+
+def detect(movement, model):
+    features = session_features([movement]).reshape(1, -1)
+
+    probabilities = model.predict_proba(features)[0]
+
+    return probabilities
 
 
 @app.route("/only-humans")

@@ -1,5 +1,27 @@
 # Fake plastic cursor
 
+[![Latest version](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fgithub.com%2Fan3moni%2Ffake_plastic_cursor%2Fraw%2Frefs%2Fheads%2Fmain%2Fpyproject.toml&query=project.version&style=for-the-badge&logo=python&label=version)](pyproject.toml#L3)
+
+A small neural network to differentiate human cursor movement from artificial (AI/bot) cursor movement, along with some helper scripts, examples and it's training dataset.
+
+## Usage
+
+### `uv run serve-dev`
+
+This starts a small server on `localhost:8000` with the pages to:
+
+- gather data to train the model (generate_data.html)
+- test out the model (model_tester.html)
+
+### `uv run flask run` inside the `/example` dir
+
+This starts the server with a (very rough) example on how to use this as a widget.
+
+### Other commands
+
+- `uv run train`: train the model on the dataset in (`/dataset`)
+- `uv run export-model`: transform the `.joblib` into a `.json` usable directly by the browser (used only by the dev server, not by the actual example)
+
 ## FAQ
 
 ### What can I do with this?
