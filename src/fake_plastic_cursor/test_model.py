@@ -180,7 +180,7 @@ def build_report(model_path, dataset_dir, y, predictions, names, probabilities, 
         "```",
         "",
     ]
-    
+
     return "\n".join(lines) + "\n"
 
 

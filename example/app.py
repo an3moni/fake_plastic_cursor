@@ -26,6 +26,7 @@ def detect(movement, model):
 
     return probabilities
 
+
 def movement_matches_buttons(movements, positions, sizes):
     # accumulate movements
     accumulated_x = []
@@ -39,17 +40,24 @@ def movement_matches_buttons(movements, positions, sizes):
         accumulated_y[-1] = accumulated_y[-1] / sizes[0] * 100
         accumulated_x[-1] = accumulated_x[-1] / sizes[0] * 100
     print(accumulated_x, accumulated_y)
-    
-    for i in range(1,len(movements)):
-        should_have_moved_x = positions[i][0] - positions[i-1][0]
-        should_have_moved_y = positions[i][1] - positions[i-1][1]
-        #print(i, accumulated_x[i], accumulated_y[i], should_have_moved_x, should_have_moved_y)
-        if (accumulated_x[i] + sizes[1]> should_have_moved_x and accumulated_x[i] < should_have_moved_x + sizes[1]) and (accumulated_y[i] + sizes[1]> should_have_moved_y and accumulated_y[i] < should_have_moved_y + sizes[1]):
+
+    for i in range(1, len(movements)):
+        should_have_moved_x = positions[i][0] - positions[i - 1][0]
+        should_have_moved_y = positions[i][1] - positions[i - 1][1]
+        # print(i, accumulated_x[i], accumulated_y[i], should_have_moved_x, should_have_moved_y)
+        if (
+            accumulated_x[i] + sizes[1] > should_have_moved_x
+            and accumulated_x[i] < should_have_moved_x + sizes[1]
+        ) and (
+            accumulated_y[i] + sizes[1] > should_have_moved_y
+            and accumulated_y[i] < should_have_moved_y + sizes[1]
+        ):
             continue
         else:
             return False
-    
+
     return True
+
 
 @app.route("/only-humans")
 def only_humans():
@@ -88,7 +96,7 @@ def widget_verify():
     data = request.json
     if "movements" not in data or "size" not in data:
         return "Expected 'movements', 'positions' and 'size' keys in JSON body"
-    
+
     # verify positions are the given ones
     try:
         recovered_sign = base64.b64decode(
@@ -97,12 +105,12 @@ def widget_verify():
         recovered_message = base64.b64decode(
             request.cookies.get("fpc_pos") or "", validate=True
         )
-    
+
         if recovered_message.decode("utf-8").split(";")[1] != request.remote_addr:
             return "The positions were signed with another ip attached to them"
-        
+
         public_key.verify(recovered_sign, recovered_message)
-        
+
     except:
         return "Error, the positions in the body are not signed by the server"
 
@@ -111,10 +119,10 @@ def widget_verify():
     mov = data["movements"]
     if not movement_matches_buttons(mov, pos, data["size"]):
         return "These movements do not match the positions given by the server"
-    
+
     # detect humanity in movements
     human_score = 0
-    
+
     try:
         for m in mov:
             detection = detect(m, model)
@@ -158,7 +166,7 @@ def widget():
         ):
             positions.append([nx, ny])
     response = make_response(render_template("widget.html", positions=str(positions)))
-    positions_message = (str(positions) + ";" +  request.remote_addr).encode("utf-8")
+    positions_message = (str(positions) + ";" + request.remote_addr).encode("utf-8")
     response.set_cookie(
         "fpc_pos",
         value=base64.b64encode(positions_message).decode("ascii"),
@@ -176,6 +184,7 @@ def widget():
         path="/",
     )
     return response
+
 
 @app.route("/")
 def main():

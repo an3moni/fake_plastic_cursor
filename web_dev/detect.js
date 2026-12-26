@@ -127,7 +127,7 @@ function predictMovement(events, model) {
   const probabilities = [1 - probabilityOfClass1, probabilityOfClass1];
   const index = probabilities[1] > probabilities[0] ? 1 : 0;
 
-  return probabilities
+  return probabilities;
 }
 
 async function load_model(model_path = "model.json") {
