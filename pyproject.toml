@@ -10,6 +10,7 @@ dependencies = ["joblib>=1.6.0", "numpy>=2.4.6", "scikit-learn>=1.9.1"]
 train = "fake_plastic_cursor.train:main"
 export-model = "fake_plastic_cursor.export_model:main"
 serve-dev = "fake_plastic_cursor.serve_dev:main"
+serve-example = "example:run_child_flask"
 
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]

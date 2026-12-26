@@ -7,10 +7,12 @@ authors = [
     { name = "Roger Padrell", email = "padrell.roger@gmail.com" }
 ]
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "cryptography>=51.0.1",
+    "flask>=3.1.3",
+]
 
 [project.scripts]
-example = "example:main"
 
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]

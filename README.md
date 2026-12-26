@@ -13,7 +13,9 @@ This starts a small server on `localhost:8000` with the pages to:
 - gather data to train the model (generate_data.html)
 - test out the model (model_tester.html)
 
-### `uv run flask run` inside the `/example` dir
+### `uv run serve-example`
+
+> (or `uv run flask run` inside the `/example` dir)
 
 This starts the server with a (very rough) example on how to use this as a widget.
 
