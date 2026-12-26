@@ -25,7 +25,7 @@ def export_model(model_path, output_path):
 def main():
     export_model(
         sys.argv[1] if len(sys.argv) > 1 else "mouse_classifier.joblib",
-        sys.argv[2] if len(sys.argv) > 2 else "model.json",
+        sys.argv[2] if len(sys.argv) > 2 else "web_dev/model.json",
     )
 
 

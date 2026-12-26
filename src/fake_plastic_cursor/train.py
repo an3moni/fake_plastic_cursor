@@ -183,6 +183,9 @@ def main():
 
     print(f"Usable sessions: {len(y)}")
     print(f"Training sessions: {len(train_idx)}; test sessions: {len(test_idx)}")
+    print("All:", dict(zip(*np.unique(y, return_counts=True))))
+    print("Train:", dict(zip(*np.unique(y[train_idx], return_counts=True))))
+    print("Test:", dict(zip(*np.unique(y[test_idx], return_counts=True))))
     print("\nConfusion matrix (rows=true, columns=predicted; 0=human, 1=computer/AI):")
     print(confusion_matrix(y[test_idx], predictions, labels=[0, 1]))
     print("\nTest-set report:")
