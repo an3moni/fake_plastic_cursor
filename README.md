@@ -13,11 +13,13 @@ This starts a small server on `localhost:8000` with the pages to:
 - gather data to train the model (generate_data.html)
 - test out the model (model_tester.html)
 
-### `uv run serve-example`
-
-> (or `uv run flask run` inside the `/example` dir)
+### `cd examples/flask_example && uv run flask run`
 
 This starts the server with a (very rough) example on how to use this as a widget.
+
+### `uv run test --md test_results.md`
+
+Tests the model with the `test_dataset`
 
 ### Other commands
 

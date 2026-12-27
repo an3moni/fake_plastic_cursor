@@ -1,17 +1,11 @@
 [project]
-name = "example"
+name = "flask_example"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-authors = [
-    { name = "Roger Padrell", email = "padrell.roger@gmail.com" }
-]
+authors = [{ name = "Roger Padrell", email = "padrell.roger@gmail.com" }]
 requires-python = ">=3.11"
-dependencies = [
-    "cryptography>=51.0.1",
-    "flask>=3.1.3",
-    "fpc-lib",
-]
+dependencies = ["cryptography>=51.0.1", "flask>=3.1.3", "fpc-flask"]
 
 [project.scripts]
 
@@ -20,4 +14,4 @@ requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
 
 [tool.uv.sources]
-fpc-lib = { workspace = true }
+fpc-flask = { workspace = true }

@@ -10,8 +10,9 @@ resolution-markers = [
 
 [manifest]
 members = [
-    "example",
     "fake-plastic-cursor",
+    "flask-example",
+    "fpc-flask",
     "fpc-lib",
 ]
 
@@ -213,23 +214,6 @@ wheels = [
 ]
 
 [[package]]
-name = "example"
-version = "0.1.0"
-source = { editable = "example" }
-dependencies = [
-    { name = "cryptography" },
-    { name = "flask" },
-    { name = "fpc-lib" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "cryptography", specifier = ">=51.0.1" },
-    { name = "flask", specifier = ">=3.1.3" },
-    { name = "fpc-lib", editable = "fpc_lib" },
-]
-
-[[package]]
 name = "fake-plastic-cursor"
 version = "0.1.1"
 source = { editable = "." }
@@ -266,9 +250,37 @@ wheels = [
 ]
 
 [[package]]
+name = "flask-example"
+version = "0.1.0"
+source = { editable = "examples/flask_example" }
+dependencies = [
+    { name = "cryptography" },
+    { name = "flask" },
+    { name = "fpc-flask" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "cryptography", specifier = ">=51.0.1" },
+    { name = "flask", specifier = ">=3.1.3" },
+    { name = "fpc-flask", editable = "packages/fpc_flask" },
+]
+
+[[package]]
+name = "fpc-flask"
+version = "0.1.0"
+source = { editable = "packages/fpc_flask" }
+dependencies = [
+    { name = "fpc-lib" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "fpc-lib", editable = "packages/fpc_lib" }]
+
+[[package]]
 name = "fpc-lib"
 version = "0.1.0"
-source = { editable = "fpc_lib" }
+source = { editable = "packages/fpc_lib" }
 dependencies = [
     { name = "cryptography" },
     { name = "joblib" },

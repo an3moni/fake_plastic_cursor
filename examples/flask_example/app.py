@@ -1,6 +1,6 @@
 import joblib
 from flask import Flask, make_response, redirect, render_template, request, url_for
-from example.fpc_flask import FpcFlask
+from fpc_flask import FpcFlask
 
 app = Flask(__name__, static_folder="static", static_url_path="/static")
 
@@ -8,7 +8,7 @@ MIN_SEPARATION = 20
 NUMBER_OF_MOVEMENTS = 5
 EXPIRATION_TIME_MIN = 1
 MIN_MOVEMENT_STRAIGHNESS = 0.8
-model = joblib.load("../mouse_classifier.joblib")
+model = joblib.load("../../mouse_classifier.joblib")
 captcha = FpcFlask(
     model,
     min_separation=MIN_SEPARATION,
