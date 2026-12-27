@@ -4,7 +4,7 @@ from math import sqrt
 
 import joblib
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-from fake_plastic_cursor.train import session_features, trajectory_features
+from fpc_lib.utils import session_features, trajectory_features
 
 
 def movement_matches_buttons(movements, positions, sizes):
@@ -42,12 +42,12 @@ def movement_matches_buttons(movements, positions, sizes):
 class FpcInstance:
     def __init__(
         self,
+        model,
         min_separation: int = 20,
         movement_count: int = 5,
         expiration_time_min: float = 1.0,
         min_straighness: float = 0.8,
         private_key: Ed25519PrivateKey | None = None,
-        model=joblib.load("../mouse_classifier.joblib"),
     ):
         self.MIN_SEPARATION = min_separation
         self.NUMBER_OF_MOVEMENTS = movement_count

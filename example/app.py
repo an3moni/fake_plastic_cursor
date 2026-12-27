@@ -10,12 +10,12 @@ EXPIRATION_TIME_MIN = 1
 MIN_MOVEMENT_STRAIGHNESS = 0.8
 model = joblib.load("../mouse_classifier.joblib")
 captcha = FpcFlask(
+    model,
     min_separation=MIN_SEPARATION,
     movement_count=NUMBER_OF_MOVEMENTS,
     expiration_time_min=EXPIRATION_TIME_MIN,
     min_straighness=MIN_MOVEMENT_STRAIGHNESS,
     private_key=None,
-    model=model,
 )
 
 

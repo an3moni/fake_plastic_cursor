@@ -6,8 +6,7 @@ from math import sqrt
 import joblib
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from flask import Flask, make_response, redirect, render_template, request, url_for
-from fake_plastic_cursor.train import session_features, trajectory_features
-from example.fpc_instance import FpcInstance, movement_matches_buttons
+from fpc_lib import FpcInstance, movement_matches_buttons
 
 COOKIES_ARE_PRIVATE = False
 
@@ -15,20 +14,20 @@ COOKIES_ARE_PRIVATE = False
 class FpcFlask:
     def __init__(
         self,
+        model,
         min_separation: int = 20,
         movement_count: int = 5,
         expiration_time_min: float = 1.0,
         min_straighness: float = 0.8,
         private_key: Ed25519PrivateKey | None = None,
-        model=joblib.load("../mouse_classifier.joblib"),
     ):
         self.instance = FpcInstance(
+            model,
             min_separation,
             movement_count,
             expiration_time_min,
             min_straighness,
             private_key,
-            model,
         )
 
     def check_capcha_verified(self, r):

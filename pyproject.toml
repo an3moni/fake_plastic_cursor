@@ -4,7 +4,11 @@ version = "0.1.1"
 description = "Differentiate human and artificial cursor movement with neural networks."
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["joblib>=1.6.0", "numpy>=2.4.6", "scikit-learn>=1.9.1"]
+dependencies = [
+    "joblib>=1.6.0",
+    "numpy>=2.4.6",
+    "scikit-learn>=1.9.1",
+]
 
 [project.scripts]
 train = "fake_plastic_cursor.train:main"
@@ -18,4 +22,8 @@ requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
 
 [tool.uv.workspace]
-members = ["example"]
+members = [
+    "example",
+    "fpc_instance",
+    "fpc_lib",
+]
