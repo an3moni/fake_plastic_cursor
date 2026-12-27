@@ -9,7 +9,7 @@ from flask import Flask, make_response, redirect, render_template, request, url_
 
 from fake_plastic_cursor.train import session_features, trajectory_features
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="static", static_url_path="/static")
 
 MIN_SEPARATION = 20
 NUMBER_OF_MOVEMENTS = 5
