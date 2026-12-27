@@ -6,6 +6,7 @@ class FpcCaptcha {
     this.btn.id = "fpc_btn";
     parent.appendChild(this.btn);
     this.status = 0;
+    this.verifyPath = properties["verifyPath"] || "/widget-verify";
 
     this.positions = positions;
 
@@ -87,7 +88,7 @@ class FpcCaptcha {
   }
   async verify() {
     let resp = await (
-      await fetch("/widget-verify", {
+      await fetch(this.verifyPath, {
         method: "POST",
         body: JSON.stringify({
           movements: this.movements,
@@ -99,6 +100,12 @@ class FpcCaptcha {
       })
     ).text();
     console.log(resp);
+    this.movements = [[]];
+    this.bx = this.positions[0][0] * ((this.widgetSize - this.bs) / 100);
+    this.by = this.positions[0][1] * ((this.widgetSize - this.bs) / 100);
+    this.ctx.clearRect(0, 0, this.widgetSize, this.widgetSize);
+    this.ctx.fillRect(this.bx, this.by, this.bs, this.bs);
+    this.widgetbox.style.display = "none";
     if (parseFloat(resp) > 0) {
       this.status = 1;
       alert("Verification successful, you can now access the human-only pages");
