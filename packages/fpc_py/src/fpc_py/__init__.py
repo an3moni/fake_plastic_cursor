@@ -4,7 +4,7 @@ from math import sqrt
 
 import joblib
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-from fpc_lib.utils import session_features, trajectory_features
+from fpc_py.utils import session_features, trajectory_features
 
 
 def movement_matches_buttons(movements, positions, sizes):

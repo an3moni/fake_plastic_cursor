@@ -13,7 +13,7 @@ members = [
     "fake-plastic-cursor",
     "flask-example",
     "fpc-flask",
-    "fpc-lib",
+    "fpc-py",
 ]
 
 [[package]]
@@ -271,16 +271,16 @@ name = "fpc-flask"
 version = "0.1.0"
 source = { editable = "packages/fpc_flask" }
 dependencies = [
-    { name = "fpc-lib" },
+    { name = "fpc-py" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "fpc-lib", editable = "packages/fpc_lib" }]
+requires-dist = [{ name = "fpc-py", editable = "packages/fpc_py" }]
 
 [[package]]
-name = "fpc-lib"
+name = "fpc-py"
 version = "0.1.0"
-source = { editable = "packages/fpc_lib" }
+source = { editable = "packages/fpc_py" }
 dependencies = [
     { name = "cryptography" },
     { name = "joblib" },
