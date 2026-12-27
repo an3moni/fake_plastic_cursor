@@ -7,13 +7,14 @@ import joblib
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from flask import Flask, make_response, redirect, render_template, request, url_for
 
-from fake_plastic_cursor.train import session_features
+from fake_plastic_cursor.train import session_features, trajectory_features
 
 app = Flask(__name__)
 
 MIN_SEPARATION = 20
 NUMBER_OF_MOVEMENTS = 5
 EXPIRATION_TIME_MIN = 1
+MIN_MOVEMENT_STRAIGHNESS = 0.8
 private_key = Ed25519PrivateKey.generate()
 public_key = private_key.public_key()
 model = joblib.load("../mouse_classifier.joblib")
@@ -39,7 +40,7 @@ def movement_matches_buttons(movements, positions, sizes):
             accumulated_y[-1] += n[2]
         accumulated_y[-1] = accumulated_y[-1] / sizes[0] * 100
         accumulated_x[-1] = accumulated_x[-1] / sizes[0] * 100
-    print(accumulated_x, accumulated_y)
+    # print(accumulated_x, accumulated_y)
 
     for i in range(1, len(movements)):
         should_have_moved_x = positions[i][0] - positions[i - 1][0]
@@ -120,6 +121,11 @@ def widget_verify():
     if not movement_matches_buttons(mov, pos, data["size"]):
         return "These movements do not match the positions given by the server"
 
+    # detect if movements are not straight enough
+    for m in mov:
+        features = trajectory_features(m)
+        if features[4] < MIN_MOVEMENT_STRAIGHNESS:
+            return "Some movements were overcomplicated, please try to make straighter lines"
     # detect humanity in movements
     human_score = 0
 
