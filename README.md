@@ -2,6 +2,13 @@
 
 A small neural network to differentiate human cursor movement from artificial (AI/bot) cursor movement, along with some helper scripts, examples and it's training dataset.
 
+## Implementations/examples
+
+| platform     | used library                                  | generalization                      | path                                                            |
+| ------------ | --------------------------------------------- | ----------------------------------- | --------------------------------------------------------------- |
+| flask (py)   | [fpc-flask](packages/fpc_flask/README.md)     | [fpc-py](packages/fpc_py/README.md) | [/examples/flask_example](examples/flask_example/README.md)     |
+| express (js) | [fpc-express](packages/fpc_express/README.md) | [fpc-js](packages/fpc_js/README.md) | [/examples/express_example](examples/express_example/README.md) |
+
 ## Usage
 
 ### `uv run serve-dev`
