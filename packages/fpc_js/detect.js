@@ -78,7 +78,7 @@ export function trajectoryFeatures(events) {
             (sum, v) =>
               sum +
               (v - speeds.reduce((a, b) => a + b, 0) / speeds.length) ** 2,
-            0
+            0,
           ) / speeds.length,
         )
       : 0,
@@ -134,4 +134,4 @@ async function load_model(model_path = "model.json") {
   window.model = await (await fetch(model_path)).json();
 }
 
-export default {predictMovement, trajectoryFeatures}
+export default { predictMovement, trajectoryFeatures };
