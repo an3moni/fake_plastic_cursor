@@ -19,7 +19,7 @@ function percentile90(values) {
   );
 }
 
-export function trajectoryFeatures(events) {
+function trajectoryFeatures(events) {
   const rows = events
     .filter((e) => Array.isArray(e) && e.length >= 3)
     .map((e) => e.slice(0, 3).map(Number))
@@ -101,7 +101,7 @@ function sigmoid(x) {
   return expX / (1 + expX);
 }
 
-export function predictMovement(events, model) {
+function predictMovement(events, model) {
   let activations = featuresForOneTrajectory(events).map(
     (value, i) => (value - model.mean[i]) / model.scale[i],
   );
@@ -133,5 +133,3 @@ export function predictMovement(events, model) {
 async function load_model(model_path = "model.json") {
   window.model = await (await fetch(model_path)).json();
 }
-
-export default { predictMovement, trajectoryFeatures };

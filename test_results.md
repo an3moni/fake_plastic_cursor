@@ -17,26 +17,26 @@
 - **Actual computer/AI:** 40
 - **Predicted human:** 45
 - **Predicted computer/AI:** 35
-- **Correct:** 71/80 (88.8%)
-- **Incorrect:** 9/80 (11.2%)
-- **Accuracy:** 88.8%
-- **Balanced accuracy:** 88.8%
+- **Correct:** 73/80 (91.2%)
+- **Incorrect:** 7/80 (8.8%)
+- **Accuracy:** 91.2%
+- **Balanced accuracy:** 91.2%
 
 ## Confusion matrix
 
 | Actual \ Predicted | Human | Computer/AI |
 |---|---:|---:|
-| Human | 38 | 2 |
-| Computer/AI | 7 | 33 |
+| Human | 39 | 1 |
+| Computer/AI | 6 | 34 |
 
 ## Class-specific results
 
 | Measure | Result |
 |---|---:|
-| Human correctly identified (true negative rate) | 38/40 (95.0%) |
-| Human incorrectly called AI (false positive rate) | 2/40 (5.0%) |
-| AI correctly identified (recall) | 33/40 (82.5%) |
-| AI incorrectly called human (false negative rate) | 7/40 (17.5%) |
+| Human correctly identified (true negative rate) | 39/40 (97.5%) |
+| Human incorrectly called AI (false positive rate) | 1/40 (2.5%) |
+| AI correctly identified (recall) | 34/40 (85.0%) |
+| AI incorrectly called human (false negative rate) | 6/40 (15.0%) |
 
 ## Prediction tendency
 
@@ -50,11 +50,11 @@
 ```text
               precision    recall  f1-score   support
 
-       human       0.84      0.95      0.89        40
- computer/AI       0.94      0.82      0.88        40
+       human       0.87      0.97      0.92        40
+ computer/AI       0.97      0.85      0.91        40
 
-    accuracy                           0.89        80
-   macro avg       0.89      0.89      0.89        80
-weighted avg       0.89      0.89      0.89        80
+    accuracy                           0.91        80
+   macro avg       0.92      0.91      0.91        80
+weighted avg       0.92      0.91      0.91        80
 ```
 
