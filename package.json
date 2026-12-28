@@ -12,5 +12,9 @@
   "peerDependencies": {
     "typescript": "^7"
   },
-  "workspaces":["packages/fpc_js", "examples/express_example", "packages/fpc_express"]
+  "workspaces": [
+    "packages/fpc_js",
+    "examples/express_example",
+    "packages/fpc_express"
+  ]
 }
