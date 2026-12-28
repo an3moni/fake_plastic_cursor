@@ -1,5 +1,7 @@
 # Fake plastic cursor
 
+[![GitHub Tag](https://img.shields.io/github/v/tag/an3moni/fake_plastic_cursor?include_prereleases&sort=date&style=for-the-badge&label=model%20pre-release)](https://github.com/an3moni/fake_plastic_cursor/releases/tag/v0.0.1-alpha)
+
 A small neural network to differentiate human cursor movement from artificial (AI/bot) cursor movement, along with some helper scripts, examples and it's training dataset.
 
 ## Implementations/examples
