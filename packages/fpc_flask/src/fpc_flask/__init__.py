@@ -8,7 +8,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from flask import Flask, make_response, redirect, render_template, request, url_for
 from fpc_py import FpcInstance, movement_matches_buttons
 
-COOKIES_ARE_PRIVATE = False
+COOKIES_ARE_PRIVATE = True
 
 
 class FpcFlask:
