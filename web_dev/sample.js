@@ -1,5 +1,54 @@
 result = [[]];
 
+class Bot {
+  constructor(bot_harness) {}
+  enable() {}
+  disable() {}
+}
+
+class BotHarness {
+  constructor() {
+    this.x = 0;
+    this.y = 0;
+    this.bot_el = document.getElementById("bot");
+  }
+  canvasSizes() {
+    return [document.body.offsetHeight, document.body.offsetWidth];
+  }
+  targetSizes() {
+    return [parseInt(target.style.width), parseInt(target.style.height)];
+  }
+  targetPos() {
+    return [parseInt(target.style.left), parseInt(target.style.top)];
+  }
+  getPos() {
+    return [this.x, this.y];
+  }
+  click() {
+    let p = this.getPos();
+    let tx = p[0];
+    let ty = p[1];
+    if (
+      this.x >= tx &&
+      this.x <= tx + 20 &&
+      this.y >= ty &&
+      this.y <= ty + 20
+    ) {
+      target.click();
+      return true;
+    } else {
+      return false;
+    }
+  }
+  move(mx, my) {
+    this.x += mx;
+    this.y += my;
+    window.onmousemove({ movementX: mx, movementY: my });
+    this.bot_el.style.top = this.y + "px";
+    this.bot_el.style.left = this.x + "px";
+  }
+}
+
 function rand_betw(a, b) {
   return a + Math.random() * (b - a);
 }

@@ -9,3 +9,4 @@
   - [x] fastify (js)
   - [ ] nest (js)
   - [ ] axum (rust)
+- [ ] Create harness to easily use bots in the training server
