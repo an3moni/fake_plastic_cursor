@@ -10,6 +10,7 @@ A small neural network to differentiate human cursor movement from artificial (A
 | ------------ | --------------------------------------------- | ----------------------------------- | --------------------------------------------------------------- |
 | flask (py)   | [fpc-flask](packages/fpc_flask/README.md)     | [fpc-py](packages/fpc_py/README.md) | [/examples/flask_example](examples/flask_example/README.md)     |
 | express (js) | [fpc-express](packages/fpc_express/README.md) | [fpc-js](packages/fpc_js/README.md) | [/examples/express_example](examples/express_example/README.md) |
+| hono (js)    | [fpc-hono](packages/fpc_hono/README.md)       | [fpc-js](packages/fpc_js/README.md) | [/examples/hono_example](examples/hono_example/README.md)       |
 
 ## Usage
 

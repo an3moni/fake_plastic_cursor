@@ -1,0 +1,19 @@
+{
+  "name": "hono_example",
+  "version": "0.1.0",
+  "module": "index.ts",
+  "type": "module",
+  "private":true,
+  "scripts": {
+    "dev": "bun run --hot index.ts"
+  },
+  "dependencies": {
+    "@hono/bun": "^1.0.3",
+    "fpc_hono": "../../packages/fpc_hono/",
+    "hono": "^5.0.0"
+  },
+  "devDependencies": {
+    "@hono/cli": "^1.0.0",
+    "@types/bun": "latest"
+  }
+}
