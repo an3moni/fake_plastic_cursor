@@ -2,7 +2,8 @@
   "name": "fpc_fastify",
   "module": "index.ts",
   "type": "module",
-  "private": true,
+  "private": false,
+  "version": "0.1.0",
   "scripts": {
     "typecheck": "bun check"
   },
