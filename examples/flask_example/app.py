@@ -8,7 +8,7 @@ MIN_SEPARATION = 20
 NUMBER_OF_MOVEMENTS = 5
 EXPIRATION_TIME_MIN = 1
 MIN_MOVEMENT_STRAIGHNESS = 0.8
-model = joblib.load("../../mouse_classifier.joblib")
+model = None  # joblib.load("../../mouse_classifier.joblib")
 captcha = FpcFlask(
     model,
     min_separation=MIN_SEPARATION,

@@ -19,12 +19,12 @@
     ></div>
   </body>
   <script src="engine.js"></script>
-  <script src="geminiBot.js"></script>
-  <script src="grokBot.js"></script>
+  <script src="glm_bot.js"></script>
+  <script src="customBots.js"></script>
   <script src="sample.js"></script>
   <script>
     total_predictions = 0;
-    load_model("model.json");
+    load_model("mouse_classifier.json");
     target.addEventListener("click", function () {
       last_move = result[result.length - 1];
       if (last_move.length == 0) {

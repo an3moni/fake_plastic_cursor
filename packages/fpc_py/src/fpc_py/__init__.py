@@ -4,6 +4,8 @@ from math import sqrt
 
 import joblib
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+from fpc_py.download import model_path
 from fpc_py.utils import session_features, trajectory_features
 
 
@@ -42,7 +44,7 @@ def movement_matches_buttons(movements, positions, sizes):
 class FpcInstance:
     def __init__(
         self,
-        model,
+        model=None,
         min_separation: int = 20,
         movement_count: int = 5,
         expiration_time_min: float = 1.0,
@@ -55,7 +57,10 @@ class FpcInstance:
         self.MIN_MOVEMENT_STRAIGHNESS = min_straighness
         self.private_key = private_key if private_key else Ed25519PrivateKey.generate()
         self.public_key = self.private_key.public_key()
-        self.model = joblib.load("./model.joblib")
+        if not model:
+            self.model = joblib.load(model_path())
+        else:
+            self.model = model
 
     def detect(self, movement):
         features = session_features([movement]).reshape(1, -1)

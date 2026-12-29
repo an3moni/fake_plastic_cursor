@@ -130,6 +130,6 @@ function predictMovement(events, model) {
   return probabilities;
 }
 
-async function load_model(model_path = "model.json") {
+async function load_model(model_path = "mouse_classifier.json") {
   window.model = await (await fetch(model_path)).json();
 }
