@@ -6,6 +6,6 @@
   - [x] flask (py)
   - [x] express (js)
   - [x] hono (js)
-  - [ ] fastify (js)
+  - [x] fastify (js)
   - [ ] nest (js)
   - [ ] axum (rust)

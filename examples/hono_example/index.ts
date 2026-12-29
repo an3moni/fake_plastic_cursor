@@ -7,11 +7,11 @@ import model from './model.json' with {type: "json"}
 import { FpcHono } from 'fpc_hono';
 
 function extract_fingerprint(c: Context) {
-  return getConnInfo(c).remote.address
+  return getConnInfo(c).remote.address || "::"
 }
 
 const app = new Hono()
-let captcha = new FpcHono(model, extract_fingerprint, {COOKIES_ARE_PRIVATE: false})
+let captcha = new FpcHono(model, extract_fingerprint, {})
 
 app.use('/static/fpc.js', serveStatic({ path: './static/fpc.js' }))
 app.get('/', (c) => {
