@@ -7,6 +7,14 @@
   - [x] express (js)
   - [x] hono (js)
   - [x] fastify (js)
+  - [ ] fastapi (py)
   - [ ] nest (js)
   - [ ] axum (rust)
-- [ ] Create harness to easily use bots in the training server
+- [x] Create harness to easily use bots in the training server
+- [ ] Create bots for training and testing
+  - [ ] line
+  - [ ] rng bot
+  - [ ] GrokBot
+  - [ ] GeminiBot
+  - [ ] GlmBot
+  - [ ] QwenBot

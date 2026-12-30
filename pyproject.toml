@@ -18,4 +18,10 @@ build-backend = "uv_build"
 
 
 [tool.uv.workspace]
-members = ["packages/fpc_flask", "packages/fpc_py", "examples/flask_example"]
+members = [
+    "packages/fpc_flask",
+    "packages/fpc_py",
+    "examples/flask_example",
+    "examples/fastapi_example",
+    "packages/fpc_fastapi",
+]
