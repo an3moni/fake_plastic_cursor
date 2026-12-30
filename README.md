@@ -14,29 +14,9 @@ A small neural network to differentiate human cursor movement from artificial (A
 | hono (js)    | [fpc-hono](packages/fpc_hono/README.md)       | [fpc-js](packages/fpc_js/README.md) | [/examples/hono_example](examples/hono_example/README.md)       |
 | fastify (js) | [fpc-fastify](packages/fpc_fastify/README.md) | [fpc-js](packages/fpc_js/README.md) | [/examples/fastify_example](examples/fastify_example/README.md) |
 
-> Now the python implementations can use `uv run fpc-download-model` to automatically place the model in an adequate directory or update it, no need to do it manually. The javascript versions do not have it yet.
+## Documentation
 
-## Usage
-
-### `uv run serve-dev`
-
-This starts a small server on `localhost:8000` with the pages to:
-
-- gather data to train the model (generate_data.html)
-- test out the model (model_tester.html)
-
-### `cd examples/flask_example && uv run flask run`
-
-This starts the server with a (very rough) example on how to use this as a widget.
-
-### `uv run test --md test_results.md`
-
-Tests the model with the `test_dataset`
-
-### Other commands
-
-- `uv run train`: train the model on the dataset in (`/dataset`)
-- `uv run export-model`: transform the `.joblib` into a `.json` usable directly by the browser (used only by the dev server, not by the actual example)
+See the documentation at [an3moni.github.io/fake_plastic_cursor](https://an3moni.github.io/fake_plastic_cursor)
 
 ## License
 

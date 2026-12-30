@@ -1,0 +1,3 @@
+- [Home](/)
+- [Traing the model](training.md)
+- [Quick Start](quickstart.md)
