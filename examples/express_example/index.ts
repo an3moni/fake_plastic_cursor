@@ -1,5 +1,4 @@
 import express from 'express';
-//import model from './model.json' with {type: "json"}
 import { installFpc } from "fpc_express";
 var cookieParser = require('cookie-parser')
 

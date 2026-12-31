@@ -110,6 +110,37 @@ def only_humans(request): # requesting this route without verification redirects
 
 This will create two routes `/fpc_widget` and `/fpc_verify`. Please **DO NOT** obstruct them or interact with them.
 
+#### **expressJS <i class="devicon-javascript-plain"></i>**
+
+The `fpc_express` library is a expressJS plugin, so you can use it directly. It requires you to include the [cookie-parser](https://www.npmjs.com/package/cookie-parser) middleware.
+
+```typescript
+import express from "express";
+import { installFpc } from "fpc_express";
+var cookieParser = require("cookie-parser");
+
+const app = express();
+const fpc = installFpc();
+
+app.use(express.json());
+app.use(cookieParser());
+app.use(fpc.router);
+
+app.get("/", (req, res) => {
+  res.send("Hello World!");
+});
+
+app.get("/only-humans", fpc.requireVerified, (req, res) => {
+  res.send("Hello humans"); // this route is only accessible to verified clients
+});
+
+app.listen(3000, () => {
+  console.log(`Example app listening on http://localhost:${port}`);
+});
+```
+
+This will create two routes `/fpc_widget` and `/fpc_verify`. Please **DO NOT** obstruct them or interact with them.
+
 #### **others**
 
 To use other libraries, take a look at their [examples](https://github.com/an3moni/fake_plastic_cursor/tree/main/examples) at the repository.

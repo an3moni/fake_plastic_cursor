@@ -11,5 +11,5 @@
   - hono
   - fastify
 - Python
-  - [flask](https://pypi.org/project/fpc-flask/)
+  - flask
   - fastAPI
