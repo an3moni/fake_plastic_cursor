@@ -1,6 +1,4 @@
-from fastapi import Depends, FastAPI, Request, Response
-from fastapi.responses import HTMLResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi import Depends, FastAPI
 from fpc_fastapi import FpcFastapi
 
 app = FastAPI()
@@ -14,5 +12,5 @@ def read_root():
 
 
 @app.get("/only-humans", dependencies=[Depends(captcha.depend)])
-def only_humans(request: Request):
+def only_humans(request):
     return "Hello human"

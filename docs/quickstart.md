@@ -78,6 +78,31 @@ def main():
 
 This will create two routes `/fpc_widget` and `/fpc_verify`. Please **DO NOT** obstruct them or interact with them.
 
+#### **fastapi <i class="devicon-python-plain"></i>**
+
+The `fpc_fastapi` library is a fastapi plugin, so you can use it directly:
+
+```python
+from fastapi import Depends, FastAPI
+from fpc_fastapi import FpcFastapi
+
+app = FastAPI()
+captcha = FpcFastapi()
+captcha.install(app)
+
+
+@app.get("/") # this route can be accessed by everyone
+def read_root():
+    return {"Hello": "World"}
+
+
+@app.get("/only-humans", dependencies=[Depends(captcha.depend)])
+def only_humans(request): # requesting this route without verification redirects to the captcha page
+    return "Hello human"
+```
+
+This will create two routes `/fpc_widget` and `/fpc_verify`. Please **DO NOT** obstruct them or interact with them.
+
 #### **others**
 
 To use other libraries, take a look at their [examples](https://github.com/an3moni/fake_plastic_cursor/tree/main/examples) at the repository.
