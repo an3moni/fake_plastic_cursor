@@ -1,7 +1,7 @@
 [project]
 name = "fpc-flask"
-version = "0.1.2"
-description = "Add your description here"
+version = "0.2.0"
+description = "Flask plugin to use fake_plastic_cursor."
 readme = "README.md"
 authors = [{ name = "Roger Padrell", email = "padrell.roger@gmail.com" }]
 requires-python = ">=3.11"
