@@ -43,10 +43,17 @@ uv run fpc-download-model --pre
 
 #### **express / hono / fastify <i class="devicon-javascript-plain"></i>**
 
-The command to automatically download the model is not available in js yet. For now, you need to go to the project's [releases page](https://github.com/an3moni/fake_plastic_cursor/releases), download the `mouse_classifier.json` and, from your js/ts:
+There is a command to automatically download the latest model and place it in an accessible place for the library:
 
-```typescript
-import model from "./mouse_classifier.json" with { type: "json" };
+```bash
+bunx/npx fpc_js
+bunx/npx fpc_js --pre # for the pre-release model
+```
+
+If it is not working, try adding the latest version number:
+
+```bash
+bunx/npx fpc_js@a.b.c # eg. 0.1.3
 ```
 
 <!-- tabs:end -->
