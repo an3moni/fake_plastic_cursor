@@ -41,14 +41,6 @@ export async function downloadReleaseAsset(
 ): Promise<string> {
   const path = getReleaseAssetPath(options);
 
-  /* STOP DOWNLOAD IF FILE EXISTS
-  try {
-    if ((await stat(path)).isFile()) return path;
-  } catch {
-    // Not cached yet.
-  }
-  */
-
   const headers = {
     Accept: "application/vnd.github+json",
     "User-Agent": `${options.owner}-${options.repo}-release-fetcher`,
@@ -82,14 +74,18 @@ export async function downloadReleaseAsset(
   }
 
   if (!release) {
-    throw new Error(`No matching ${options.prerelease ? "prerelease" : "stable release"} found`);
+    throw new Error(
+      `No matching ${options.prerelease ? "prerelease" : "stable release"} found`,
+    );
   }
 
   const asset = release.assets.find(
     (item: { name: string }) => item.name === options.assetName,
   );
   if (!asset) {
-    throw new Error(`Asset "${options.assetName}" not found in release ${release.tag_name}`);
+    throw new Error(
+      `Asset "${options.assetName}" not found in release ${release.tag_name}`,
+    );
   }
 
   const response = await fetch(asset.browser_download_url, { headers });
@@ -97,11 +93,16 @@ export async function downloadReleaseAsset(
     throw new Error(`Asset download failed: HTTP ${response.status}`);
   }
 
-  await mkdir(join(path, ".."), { recursive: true });
+  const directory = join(path, "..");
+  await mkdir(directory, { recursive: true });
+
   const tempPath = `${path}.part`;
 
   try {
     await Bun.write(tempPath, response);
+
+    // Replace the old cached file only after the new download succeeds.
+    await rm(path, { force: true });
     await rename(tempPath, path);
   } catch (error) {
     await rm(tempPath, { force: true });
