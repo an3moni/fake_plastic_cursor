@@ -1,7 +1,7 @@
 import express from 'express';
 import path from 'path';
 import widget_template from "./widget.html" with { type: "text" }
-import model from './model.json' with {type: "json"}
+//import model from './model.json' with {type: "json"}
 import { FpcExpress } from "fpc_express";
 var cookieParser = require('cookie-parser')
 
@@ -12,7 +12,7 @@ function extract_fingerprint(req){
 const app = express()
 const port = 3000
 
-let captcha = new FpcExpress(model, extract_fingerprint)
+let captcha = new FpcExpress(null, extract_fingerprint)
 
 const privateKey = captcha.privateKey;
 const publicKey = captcha.publicKey;

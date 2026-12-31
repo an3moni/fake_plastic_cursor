@@ -1,12 +1,17 @@
 {
   "name": "fpc_js",
   "module": "index.ts",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "type": "module",
   "private": false,
+  "files": ["dist"],
   "scripts": {
-    "typecheck": "bun check"
+    "typecheck": "bun check",
+    "build": "bun build cli.ts --target=bun --outfile=dist/cli.js && bun build model.ts --target=bun --outdir=dist"
   },
+  "bin": {
+      "fpc_js": "dist/cli.js"
+    },
   "devDependencies": {
     "@types/bun": "latest"
   },

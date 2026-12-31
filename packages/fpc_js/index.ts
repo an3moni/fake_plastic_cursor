@@ -1,5 +1,7 @@
 import detect from "./detect.js";
+import { getReleaseAssetPath } from "./model.ts";
 import { generateKeyPairSync, sign, verify } from "node:crypto";
+import { readFileSync, existsSync } from "node:fs";
 
 function movement_matches_buttons(
   movements: [number, number][][],
@@ -53,7 +55,7 @@ export type FpcInstanceOptions = {
 };
 
 export class FpcInstance {
-  model: object;
+  model: object|null=null;
   MIN_SEPARATION: number;
   NUMBER_OF_MOVEMENTS: number;
   EXPIRATION_TIME_MIN: number;
@@ -61,7 +63,32 @@ export class FpcInstance {
   privateKey: string = "";
   publicKey: string = "";
   constructor(model: object, options: FpcInstanceOptions) {
-    this.model = model;
+    if (model != null) {
+      this.model = model;
+    }
+    else {
+      let stable = getReleaseAssetPath({
+        owner: "an3moni",
+        repo: "fake_plastic_cursor",
+        assetName: "mouse_classifier.json",
+        prerelease: false
+      })
+      let pre = getReleaseAssetPath({
+        owner: "an3moni",
+        repo: "fake_plastic_cursor",
+        assetName: "mouse_classifier.json",
+        prerelease: true
+      })
+      if (existsSync(stable)) {
+        this.model = JSON.parse(readFileSync(stable, "utf-8"))
+      }
+      else if (existsSync(pre)) {
+        this.model = JSON.parse(readFileSync(pre, "utf-8"))
+      }
+      else {
+        throw "Model not downloaded, use `bunx/npx fpc_js` or `bunx/npx fpc_js --pre`"
+      }
+    }
     this.MIN_SEPARATION = options.MIN_SEPARATION || 20;
     this.NUMBER_OF_MOVEMENTS = options.NUMBER_OF_MOVEMENTS || 5;
     this.EXPIRATION_TIME_MIN = options.EXPIRATION_TIME_MIN || 1;
