@@ -57,7 +57,7 @@ class FpcFastapi:
         if not await self.is_verified(request):
             raise HTTPException(
                 status_code=303,
-                headers={"Location": "/fpc_widget"},
+                headers={"Location": "/fpc_widget?redirect=" + request.url.path},
             )
 
     async def verify(self, r: Request):

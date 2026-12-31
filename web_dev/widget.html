@@ -1,0 +1,254 @@
+<!doctype html>
+<html>
+    <body></body>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        redirect = urlParams.get("redirect");
+        class FpcCaptcha {
+            constructor(parent, positions, properties = {}) {
+                this.btn = document.createElement("button");
+                this.btn.innerHTML = "I'm not a robot";
+                this.btn.style.position = "relative";
+                this.btn.id = "fpc_btn";
+                parent.appendChild(this.btn);
+                this.status = 0;
+                this.verifyPath = properties["verifyPath"] || "/widget-verify";
+
+                this.positions = positions;
+
+                this.bs = properties["boxSize"] || 20;
+                this.widgetSize = properties["widgetSize"] || 300;
+
+                this.widgetbox = document.createElement("canvas");
+                this.btn.appendChild(this.widgetbox);
+                this.widgetbox.id = "fpc_widgetbox";
+                this.widgetbox.width = this.widgetSize;
+                this.widgetbox.height = this.widgetSize;
+                document.body.addEventListener("click", (e) => {
+                    if (
+                        fpc_widgetbox.style.opacity != "0" &&
+                        e.target.id != "fpc_btn" &&
+                        e.target.id != "fpc_widgetbox"
+                    ) {
+                        fpc_widgetbox.style.opacity = "0";
+                    }
+                });
+
+                this.ctx = this.widgetbox.getContext("2d");
+                this.movements = [[]];
+                this.bx =
+                    this.positions[0][0] * ((this.widgetSize - this.bs) / 100);
+                this.by =
+                    this.positions[0][1] * ((this.widgetSize - this.bs) / 100);
+                this.ctx.clearRect(0, 0, this.widgetSize, this.widgetSize);
+                this.ctx.fillRect(this.bx, this.by, this.bs, this.bs);
+                this.btn.onclick = this.displayWidgetBox;
+
+                this.widgetbox.parentCaptcha = this;
+
+                this.widgetbox.onmousemove = function (e) {
+                    let t = e.target.parentCaptcha;
+                    let cx = e.offsetX;
+                    let cy = e.offsetY;
+                    t.movements[t.movements.length - 1].push([
+                        Date.now(),
+                        e.movementX,
+                        e.movementY,
+                    ]);
+                    if (
+                        cx > t.bx &&
+                        cx < t.bx + t.bs &&
+                        cy > t.by &&
+                        cy < t.by + t.bs
+                    ) {
+                        t.widgetbox.style.cursor = "pointer";
+                    } else {
+                        t.widgetbox.style.cursor = "default";
+                    }
+                };
+                this.widgetbox.onclick = function (e) {
+                    let t = e.target.parentCaptcha;
+                    let cx = e.offsetX;
+                    let cy = e.offsetY;
+                    if (
+                        cx > t.bx &&
+                        cx < t.bx + t.bs &&
+                        cy > t.by &&
+                        cy < t.by + t.bs
+                    ) {
+                        if (t.movements.length < t.positions.length) {
+                            t.movements.push([]);
+
+                            t.bx =
+                                t.positions[t.movements.length - 1][0] *
+                                ((t.widgetSize - t.bs) / 100);
+                            t.by =
+                                t.positions[t.movements.length - 1][1] *
+                                ((t.widgetSize - t.bs) / 100);
+                            t.ctx.clearRect(0, 0, t.widgetSize, t.widgetSize);
+                            t.ctx.fillRect(t.bx, t.by, t.bs, t.bs);
+                        } else {
+                            t.verify();
+                        }
+                    }
+                };
+            }
+            displayWidgetBox(e) {
+                if (e.target.id == "fpc_btn") {
+                    e.target.children[0].style.opacity = "1";
+                }
+            }
+            async verify() {
+                this.widgetbox.style.opacity = "0";
+                fpc_btn.classList.add("loading");
+                let resp;
+                try {
+                    resp = await (
+                        await fetch(this.verifyPath, {
+                            method: "POST",
+                            body: JSON.stringify({
+                                movements: this.movements,
+                                size: [this.widgetSize, this.bs],
+                            }),
+                            headers: {
+                                "Content-Type": "application/json",
+                            },
+                        })
+                    ).text();
+                } catch (e) {
+                    resp = e;
+                }
+                fpc_btn.classList.remove("loading");
+                console.log(resp);
+
+                if (parseFloat(resp) > 0) {
+                    fpc_btn.classList.add("human");
+                    this.status = 1;
+                    alert(
+                        "Verification successful, you can now access the human-only pages",
+                    );
+                    if (redirect != undefined) {
+                        window.location.replace(redirect);
+                    }
+                } else {
+                    fpc_btn.classList.add("bot");
+                    this.status = -1;
+                    alert("Bip-bop, you look like a robot: " + resp);
+                    this.movements = [[]];
+                    this.bx =
+                        this.positions[0][0] *
+                        ((this.widgetSize - this.bs) / 100);
+                    this.by =
+                        this.positions[0][1] *
+                        ((this.widgetSize - this.bs) / 100);
+                    this.ctx.clearRect(0, 0, this.widgetSize, this.widgetSize);
+                    this.ctx.fillRect(this.bx, this.by, this.bs, this.bs);
+                    this.widgetbox.style.opacity = "0";
+                }
+            }
+        }
+    </script>
+    <script>
+        try {
+            positions = JSON.parse("{{ positions }}");
+        } catch {
+            positions = [
+                [
+                    Math.floor(Math.random() * 100),
+                    Math.floor(Math.random() * 100),
+                ],
+            ];
+            while (positions.length < 5) {
+                nx = Math.floor(Math.random() * 100);
+                ny = Math.floor(Math.random() * 100);
+                if (
+                    Math.sqrt(
+                        (nx - positions[0]) * (nx - positions[0]) +
+                            (ny - positions[1]) * (ny - positions[1]),
+                    ) < 20
+                ) {
+                    continue;
+                } else {
+                    positions.push([nx, ny]);
+                }
+            }
+        }
+        captcha = new FpcCaptcha(document.body, positions, {
+            widgetSize: 300,
+            boxSize: 20,
+            verifyPath: "/fpc_verify",
+        });
+    </script>
+    <style>
+        #fpc_btn {
+            all: unset;
+            display: block;
+            position: relative;
+            left: 50%;
+            top: 70%;
+            transform: translate(-50%, -50%);
+            border: 2px solid;
+            border-radius: 3px;
+            height: 35px;
+            cursor: default;
+            padding-right: 10px;
+            padding-left: 35px;
+            font-family: sans-serif;
+        }
+        #fpc_btn::before {
+            top: 5px;
+            content: "";
+            display: block;
+            width: 20px;
+            position: absolute;
+            left: 5px;
+            border: 2px solid;
+            height: 20px;
+            cursor: pointer;
+        }
+        #fpc_widgetbox {
+            opacity: 0;
+            position: absolute;
+            border: 3px solid;
+            height: 300px;
+            width: 300px;
+            cursor: default;
+            left: -50%;
+            bottom: 40px;
+            transition: opacity 0.5s;
+        }
+        #fpc_widgetbox::before {
+            content: "Click the black box";
+            display: inline;
+            opacity: inherit;
+        }
+        body,
+        html {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+        }
+        #fpc_btn.loading::before {
+            --_m:
+                conic-gradient(#0000 10%, #000),
+                linear-gradient(#000 0 0) content-box;
+            -webkit-mask: var(--_m);
+            mask: var(--_m);
+            animation: l3 1s infinite linear;
+            border-radius: 1rem;
+            background-color: inherit !important;
+        }
+        #fpc_btn.human::before {
+            background-color: green;
+        }
+        #fpc_btn.bot::before {
+            background-color: red;
+        }
+
+        @keyframes l3 {
+            to {
+                transform: rotate(1turn);
+            }
+        }
+    </style>
+</html>

@@ -48,7 +48,7 @@ class FpcInstance:
         min_separation: int = 20,
         movement_count: int = 5,
         expiration_time_min: float = 1.0,
-        min_straighness: float = 0.8,
+        min_straighness: float = 0.5,
         private_key: Ed25519PrivateKey | None = None,
     ):
         self.MIN_SEPARATION = min_separation

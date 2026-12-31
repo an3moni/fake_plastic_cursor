@@ -12,5 +12,5 @@ def read_root():
 
 
 @app.get("/only-humans", dependencies=[Depends(captcha.depend)])
-def only_humans(request):
+def only_humans():
     return "Hello human"
