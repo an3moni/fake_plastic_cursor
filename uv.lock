@@ -733,7 +733,7 @@ requires-dist = [
 
 [[package]]
 name = "fpc-fastapi"
-version = "0.1.0"
+version = "0.2.0"
 source = { editable = "packages/fpc_fastapi" }
 dependencies = [
     { name = "fpc-py" },
@@ -744,7 +744,7 @@ requires-dist = [{ name = "fpc-py", editable = "packages/fpc_py" }]
 
 [[package]]
 name = "fpc-flask"
-version = "0.1.2"
+version = "0.2.0"
 source = { editable = "packages/fpc_flask" }
 dependencies = [
     { name = "fpc-py" },
